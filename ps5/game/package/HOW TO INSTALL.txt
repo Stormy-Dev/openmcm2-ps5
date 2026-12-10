@@ -1,0 +1,80 @@
+Motocross Madness 2 (OpenMCM2) for PS5, native on a jailbroken PS5
+===================================================================
+
+OpenMCM2 is a free, open-source engine for Microsoft's Motocross Madness 2 (2000). This is its PS5
+version: the game runs natively, in 4K at the display's refresh rate, with the DualSense.
+Nothing of the game itself is included. You bring your own Motocross Madness 2 CD.
+Tested on firmware 13.60 (other firmwares that run Recomp Store apps should work, untested).
+
+1. Install
+   With Recomp Store: install OpenMCM2, then choose your CD image under "Your game files".
+   By hand: copy the PPSA20002 folder to /data/homebrew/ (or an extended storage or USB drive's
+   homebrew folder), and let your homebrew loader (ShadowMountPlus or similar) add the tile.
+
+2. Your game files (once)
+   Put a CD image (.iso, .cue/.bin, .img, .mds/.mdf, .nrg), the whole CD or the CD's GAME folder
+   in PPSA20002/GameData/ (or /data/openmcm2/game/). An image is unpacked at the first start
+   (a few seconds) and then deleted (.iso, .img, .nrg), as its files take its place. Without game files the app opens the Course Builder and says where they go.
+
+   Already have the game's files or the image somewhere else on the console, an M.2/extended
+   storage or a USB drive? OpenMCM2 looks there too (up to 5 folders deep, not inside installed
+   games) and remembers the place. An image found elsewhere is unpacked into GameData and left
+   where it is; only one in GameData itself is deleted after unpacking.
+
+   No CD? Two free ways, as OpenMCM2 offers on the PC:
+   - Microsoft's free 2000 demo: download MCM2PCG.exe (43 MB) from
+     https://archive.org/details/MotocrossMadness2Demo and put it in PPSA20002/GameData/.
+     It is unpacked at the first start. Two tracks with the original look.
+   - OpenMCM2's Free Pack (new art for every track, bike and screen; CC-BY/CC0, see its
+     CREDITS.md): download the zips from https://github.com/crspytopgn/openmcm2/releases/tag/freepack
+     and put them in /data/openmcm2/freepack/. They are unpacked at the first start.
+   With both, the Free Pack fills in what the demo lacks, so every event is open. The Free Pack
+   alone is the whole game in the new look menus.
+
+3. Play
+   Start OpenMCM2 from the home screen.
+   DualSense: Cross = accept / A, Circle = back / B, Square = X, Triangle = Y, L1/R1 = shoulders,
+   L2/R2 and the left stick to ride, Options = Start, touchpad click = Back.
+   The DualSense vibrates on landings, hits and crashes: Options > Additional Tweaks > Vibration
+   turns it off or sets how strong.
+   The PS button's menu holds a race still until you are back, and so does a controller that
+   switches off or runs flat: switch it on again and the race goes on where it stood.
+   Options in a race pauses it: Options or Circle go on, Cross leaves the race.
+   Leave the game through the main menu's Quit (Circle never closes it).
+
+4. Music in races (optional)
+   The original game has none in a race. Put your own songs (.ogg or .wav) in
+   /data/openmcm2/music: they play in a shuffled order. Options > Sound > "Music Volume (races)"
+   sets how loud (far left is off).
+
+5. The home screen icon
+   Once your CD is in place, the app makes the tile's icon from it (a rider from the game's loading
+   screens). The home screen takes an icon in only when an app is installed, so it shows after you
+   install OpenMCM2 again once (ShadowMountPlus: uninstall it, then scan; your saves stay).
+
+6. Mods (optional)
+   Player-made tracks and skins work as on the PC (for example from mdxracing.com):
+     tracks:      GameData/GAME/TERAFORM/<NATIONAL, SX, BAJA, ENDURO or QUARRIES>/
+     rider skins: GameData/GAME/RIDERS/      bike skins: GameData/GAME/BIKES/
+   (or the same folders under /data/openmcm2/game). High-res texture packs (PNG files made with
+   OpenMCM2's "mm2-tools textures" and an upscaler) go in /data/openmcm2/hires.
+   Only use files you are allowed to use; mods are their authors' work.
+
+7. Where things are
+   Saves and settings:  /data/openmcm2/user
+   Log (for bug reports): /data/openmcm2/openmcm2.log (the last start; the one before is .log.1)
+   Live log on a computer (optional): put "log_host=<the computer's IP>" in
+   /data/openmcm2/game.conf and run ps5/tools/logrecv.py from the source there.
+   Report bugs with that log; never attach game files or CD images.
+
+Legal
+   OpenMCM2 for PS5 is free software: GNU GPL version 3 or later, with NO WARRANTY (see
+   licenses/GPL-3.0.txt, sections 15 and 16). The engine is MIT OR Apache-2.0. licenses/ lists every
+   component and its licence; build-manifest.json names the exact source this build is made from.
+   This is an unofficial, non-commercial fan project. It is not made, endorsed or supported by
+   Microsoft, Rainbow Studios or Sony Interactive Entertainment. It contains no part of Motocross
+   Madness 2 and no Sony SDK file; use it only with a copy of the game you own.
+   Motocross Madness is a trademark of Microsoft Corporation. PlayStation and PS5 are trademarks of
+   Sony Interactive Entertainment. Brand names in the game (bikes, gear, sponsors) belong to their
+   owners. The package's icon is an illustration made with Google Gemini.
+   Running homebrew on a PS5 is at your own risk.

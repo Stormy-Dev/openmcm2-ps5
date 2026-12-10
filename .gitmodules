@@ -1,0 +1,23 @@
+[submodule "openmcm2"]
+	path = openmcm2
+	url = https://github.com/Stormy-Dev/openmcm2.git
+	branch = ps5/platform
+[submodule "third_party/PS5_Mesa"]
+	path = third_party/PS5_Mesa
+	url = https://github.com/mpereiraesaa/PS5_Mesa
+[submodule "third_party/PS5_PayloadSDK"]
+	path = third_party/PS5_PayloadSDK
+	url = https://github.com/mihawk-99/PS5_PayloadSDK
+[submodule "third_party/PS5_Vulkan"]
+	path = third_party/PS5_Vulkan
+	url = https://github.com/mpereiraesaa/PS5_Vulkan
+[submodule "third_party/ps5-rust"]
+	path = third_party/ps5-rust
+	url = https://github.com/neokuze/ps5-rust
+[submodule "third_party/RUFFLE5"]
+	path = third_party/RUFFLE5
+	url = https://github.com/TheUnwelcomed/RUFFLE5
+	ignore = untracked
+[submodule "third_party/sdk"]
+	path = third_party/sdk
+	url = https://github.com/ps5-payload-dev/sdk

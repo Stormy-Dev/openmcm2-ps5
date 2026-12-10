@@ -1,0 +1,8 @@
+target/
+target-check/
+vendor/
+build/
+logs/
+check-viewer.log
+release/
+tools/local.env

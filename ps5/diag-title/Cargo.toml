@@ -1,0 +1,32 @@
+[package]
+name = "mm2-ps5-diag"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "OpenMCM2 PS5 diagnostic title (T1 system + T2 GPU): logs every init step, then compiles every OpenMCM2 shader on RADV"
+build = "build.rs"
+
+# staticlib: tools/build-title.sh links target/x86_64-sie-ps5/release/libmm2_ps5_diag.a with RADV and the
+# title runtime. rlib: `cargo test` on the Mac runs the same shader/pipeline code on Metal.
+[lib]
+name = "mm2_ps5_diag"
+path = "src/lib.rs"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+mm2-ps5-sys = { path = "../sys" }
+log = "0.4"
+# Reflection of the shader corpus (entry points, inputs, outputs) to build pipelines for it.
+naga = { version = "=30.0.1", features = ["wgsl-in"] }
+
+# PS5 (x86_64-sie-ps5): Vulkan only, through the statically linked RADV (mm2-ps5-sys gpu.rs).
+[target.'cfg(target_vendor = "sie")'.dependencies]
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "parking_lot", "vulkan", "wgsl"] }
+
+# Mac / host: the platform's own backend, for the local test of the same pipeline code.
+[target.'cfg(not(target_vendor = "sie"))'.dependencies]
+wgpu = { version = "=30.0.1" }
+
+# target_vendor "sie" is the console (x86_64-sie-ps5.json), which rustc's built-in list does not know.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_vendor, values("sie"))'] }

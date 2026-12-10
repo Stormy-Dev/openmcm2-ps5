@@ -1,0 +1,22 @@
+[package]
+name = "mm2-ps5-sys"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "What every OpenMCM2 PS5 title shares: the log (file + UDP), the C shell's calls, the GPU on the static RADV, the DualSense and AudioOut"
+
+[lib]
+name = "mm2_ps5_sys"
+path = "src/lib.rs"
+
+# PS5 (x86_64-sie-ps5): Vulkan only, through the statically linked RADV (src/gpu.rs, from RUFFLE5).
+[target.'cfg(target_vendor = "sie")'.dependencies]
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "parking_lot", "vulkan", "wgsl"] }
+wgpu-hal = { version = "=30.0.1", features = ["vulkan"] }
+wgpu-types = "=30.0.1"
+ash = "=0.38.0"
+raw-window-handle = "0.6"
+
+# target_vendor "sie" is the console (x86_64-sie-ps5.json), which rustc's built-in list does not know.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_vendor, values("sie"))'] }

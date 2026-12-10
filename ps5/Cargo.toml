@@ -1,0 +1,29 @@
+# The PS5 titles of OpenMCM2: one workspace, one lock file, one wgpu.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#   sys         what every title shares: log, shell calls, GPU, pad, sound
+#   diag-title  OpenMCM2 Diag (PPSA20003): system, GPU, shader, pad and sound checks
+#   game        OpenMCM2 (PPSA20002): the game
+# Build: tools/build-title.sh <title folder> (in the container: toolchain/b0.sh diag).
+[workspace]
+resolver = "2"
+members = ["sys", "diag-title", "game"]
+exclude = ["vendor"]
+
+# wgpu 30 cannot adopt an application-made VkSurfaceKHR; tools/fetch-wgpu.sh fetches wgpu v30.0.1
+# into vendor/wgpu and applies RUFFLE5's 11-line surface patch (also for `cargo test` on the Mac).
+[patch.crates-io]
+wgpu = { path = "vendor/wgpu/wgpu" }
+wgpu-core = { path = "vendor/wgpu/wgpu-core" }
+wgpu-hal = { path = "vendor/wgpu/wgpu-hal" }
+wgpu-types = { path = "vendor/wgpu/wgpu-types" }
+naga = { path = "vendor/wgpu/naga" }
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = false
+
+[profile.dev]
+panic = "abort"

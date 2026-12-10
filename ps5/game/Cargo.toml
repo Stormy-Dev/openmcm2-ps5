@@ -1,0 +1,29 @@
+[package]
+name = "mm2-ps5-game"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "OpenMCM2 on the PS5: the game (mm2-viewer's Game) on the static RADV, the DualSense and AudioOut"
+
+# staticlib: tools/build-title.sh links target/x86_64-sie-ps5/release/libmm2_ps5_game.a with RADV
+# and the title runtime. rlib: `cargo test` on the Mac runs the platform-neutral parts.
+[lib]
+name = "mm2_ps5_game"
+path = "src/lib.rs"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+mm2-ps5-sys = { path = "../sys" }
+# The game, without the desktop's joysticks (gilrs) and sound (cpal): the title reads the
+# DualSense and plays the mix itself.
+mm2-viewer = { path = "../../openmcm2/crates/mm2-viewer", default-features = false, features = ["pads"] }
+mm2-settings = { path = "../../openmcm2/crates/mm2-settings" }
+# The tile's icon from the player's CD (icon.rs): its start screen's picture, written as a PNG.
+mm2-formats = { path = "../../openmcm2/crates/mm2-formats" }
+png = "0.18.1"
+# Playing without the CD (nocd.rs): the Free Pack's zips, unpacked on the console.
+zip = { version = "9.1.2", default-features = false, features = ["deflate"] }
+
+# target_vendor "sie" is the console (x86_64-sie-ps5.json), which rustc's built-in list does not know.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_vendor, values("sie"))'] }

@@ -1,0 +1,11 @@
+Your own Motocross Madness 2 CD goes here (nothing of the game comes with OpenMCM2).
+Recomp Store puts the CD image you choose under "Your game files" here for you.
+
+By hand, any of these works:
+  - a CD image: .iso, .cue with its .bin, .img, .mds with its .mdf, or .nrg.
+    It is unpacked once, at the first start, into GAME beside it (a few seconds),
+    and an .iso, .img or .nrg is deleted after, to save space.
+  - the whole CD copied (its GAME folder is found)
+  - the CD's GAME folder's contents (UI, RES, BIKES, ... straight in this folder)
+
+/data/openmcm2/game works as well, and survives reinstalling the app.

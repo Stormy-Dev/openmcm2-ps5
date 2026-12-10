@@ -1,0 +1,13 @@
+# Private notes and local state (never published)
+CLAUDE.md
+RESEARCH.md
+PROGRESS.md
+ps5-hash-map.tsv
+art-tools/
+.ps5-history.bundle
+.ps5-git-old/
+.claude/
+toolchain/*.log
+.DS_Store
+store-submission.md
+tools-local/
